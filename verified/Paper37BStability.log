@@ -1,0 +1,100 @@
+OrdinaryStability.odd_full_stability {l : ℕ} (hl : 2 ≤ l) (M : ℕ) (hM : 1 ≤ M) :
+  ∃ D N,
+    0 < D ∧
+      ∀ (W : Type) [inst : DecidableEq W] [inst_1 : Fintype W] (H : Turan.Graph W),
+        N ≤ Fintype.card W →
+          Turan.Uniform H (2 * l) →
+            PairTriangle.Avoid H l →
+              D * OddSets.Parity.optimum l (Fintype.card W) ≤ D * Finset.card H + Fintype.card W ^ (2 * l) →
+                ∃ A,
+                  OddSets.g l A.card (Finset.univ \ A).card = OddSets.Parity.optimum l (Fintype.card W) ∧
+                    M * OrdinaryStability.editDistance H (OddSets.Parity.oddModel A l 0) ≤ Fintype.card W ^ (2 * l)
+WittStability.five_labelled {V : Type} [Fintype V] [DecidableEq V] {D : Turan.Graph V}
+  (hd : FiveRate.Design D Finset.univ) :
+  ∃ f, Function.Bijective f ∧ Finset.image (fun E => Finset.image f E) D = Witt.design 11 Witt.W5
+WittStability.five_stability {V : Type} [Fintype V] [DecidableEq V] {H : Turan.Graph V} (hu : Turan.Uniform H 5)
+  (hf : WittLift.TriangleFree 5 H) (hn : 10 ^ 100 ≤ Fintype.card V) :
+  ∃ c,
+    10 ^ 151 * Finset.card H + OrdinaryStability.editDistance H (PanelSampling.blowup c 5 (Witt.design 11 Witt.W5)) ≤
+      10 ^ 151 * Weights.best (Witt.design 11 Witt.W5) (Fintype.card V)
+WittStability.six_stability {V : Type} [Fintype V] [DecidableEq V] {H : Turan.Graph V} (hu : Turan.Uniform H 6)
+  (hf : WittLift.TriangleFree 6 H) (hn : 10 ^ 100 ≤ Fintype.card V) :
+  ∃ c,
+    10 ^ 151 * Finset.card H + OrdinaryStability.editDistance H (PanelSampling.blowup c 6 (Witt.design 12 Witt.W6)) ≤
+      10 ^ 151 * Weights.best (Witt.design 12 Witt.W6) (Fintype.card V)
+'OrdinaryStability.descending_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrdinaryStability.binomial_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrdinaryStability.odd_power_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrdinaryStability.odd_polynomial_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrdinaryStability.odd_part_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrdinaryStability.odd_sizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrdinaryStability.odd_full_stability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WittStability.guide_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WittStability.guide_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WittStability.charge_cleanup' depends on axioms: [propext, Quot.sound]
+'WittStability.charge_cleanup_five' depends on axioms: [propext, Quot.sound]
+'WittStability.sift_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WittStability.sift_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WittStability.moving_subset' depends on axioms: [propext, Quot.sound]
+'WittStability.compress_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WittStability.weighted_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WittStability.weighted_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WittStability.panel_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WittStability.panel_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WittStability.extensions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WittStability.restricted_incidence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WittStability.lower_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WittStability.degree_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WittStability.degree_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WittStability.degree_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WittStability.degree_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.Paper37BStability.0.WittStability.alternating' does not depend on any axioms
+'WittStability.disjoint_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WittStability.degree_unique' depends on axioms: [propext, Quot.sound]
+'WittStability.unique_edge_of_degree' depends on axioms: [propext, Quot.sound]
+'WittStability.map_some_iff' depends on axioms: [propext, Quot.sound]
+'WittStability.none_not_map' depends on axioms: [propext, Quot.sound]
+'WittStability.old_with_none' depends on axioms: [propext, Quot.sound]
+'WittStability.old_without_none' depends on axioms: [propext, Quot.sound]
+'WittStability.old_insert_iff' depends on axioms: [propext, Quot.sound]
+'WittStability.old_complement_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WittStability.extend_design' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WittStability.frame_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WittStability.pointed_witt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WittStability.derive_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WittStability.five_labelled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PanelSampling.fixed_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PanelSampling.mix_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PanelSampling.broken_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PanelSampling.near_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PanelSampling.reads' depends on axioms: [propext, Quot.sound]
+'PanelSampling.nonempty_options' depends on axioms: [propext, Quot.sound]
+'PanelSampling.width_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PanelSampling.images_active' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PanelSampling.in_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PanelSampling.in_scan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PanelSampling.read_inj' depends on axioms: [propext, Quot.sound]
+'PanelSampling.scan_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PanelSampling.selected_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PanelSampling.score_sample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PanelSampling.choice_for_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PanelSampling.sample_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PanelSampling.score_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PanelSampling.unique_in_panel' depends on axioms: [propext, Quot.sound]
+'PanelSampling.exact_away' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PanelSampling.scan_away' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PanelSampling.scan_sigma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PanelSampling.lift_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PanelSampling.blowup_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PanelSampling.mismatch_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PanelSampling.scan_weight_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PanelSampling.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WittStability.relabel_blowup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WittStability.label_restrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WittStability.edit_of_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WittStability.blowup_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WittStability.edit_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WittStability.five_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WittStability.six_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WittStability.five_stability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WittStability.six_stability' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,16 @@
+Excluded runtime helper QLayer.mass._unsafe_rec
+Excluded runtime helper Quad.Valid._unsafe_rec
+Excluded runtime helper Many.Grow._unsafe_rec
+Excluded runtime helper Quad.Grow._unsafe_rec
+Excluded runtime helper Many.Valid._unsafe_rec
+PASS Paper37A.olean    constants 8753    theorem constants including auxiliaries 6288    runtime helpers 5
+Excluded runtime helper Witt.wt._unsafe_rec
+Excluded runtime helper PanelMass.mass._unsafe_rec
+Excluded runtime helper Weights.mass._unsafe_rec
+Excluded runtime helper FiveRate.iter._unsafe_rec
+Excluded runtime helper DesignIso.tilings._unsafe_rec
+PASS Paper37B.olean    constants 8828    theorem constants including auxiliaries 6183    runtime helpers 5
+PASS Paper37Cost.olean    constants 31    theorem constants including auxiliaries 19    runtime helpers 0
+PASS Paper37BStability.olean    constants 262    theorem constants including auxiliaries 212    runtime helpers 0
+PASS Paper37ACores.olean    constants 835    theorem constants including auxiliaries 655    runtime helpers 0
+PASS Paper37Graphs.olean    constants 720    theorem constants including auxiliaries 592    runtime helpers 0

@@ -1,0 +1,28 @@
+DegreeCost.total {r : ℕ} {W : Type} {F : Graph W} {α ε : ℝ}
+  (h : DegreeCost.increments (fun n => ex r n (DegreeCost.free F)) (r - 1) α) (ha : 0 < α) (m : ℕ) (he : 0 < ε) :
+  ∃ N,
+    ∀ {V : Type} [inst : DecidableEq V] [inst_1 : Fintype V] (H : Graph V) (L : ℝ),
+      N ≤ Fintype.card V →
+        Uniform H r →
+          DegreeCost.free F V H →
+            ↑(ex r (Fintype.card V) (DegreeCost.free F)) ≤ ↑(#H) + L →
+              ∀ (U : Finset V),
+                #U ≤ m → ∑ x ∈ U, (α * ↑(Fintype.card V) ^ (r - 1) - ↑(deg H {x})) ≤ L + ε * ↑(Fintype.card V) ^ (r - 1)
+DegreeCost.bounded {r : ℕ} {W : Type} {F : Graph W} {α ε : ℝ}
+  (h : DegreeCost.increments (fun n => ex r n (DegreeCost.free F)) (r - 1) α) (ha : 0 < α) (C : ℝ) (he : 0 < ε) :
+  ∃ N m,
+    ∀ {V : Type} [inst : DecidableEq V] [inst_1 : Fintype V] (H : Graph V),
+      N ≤ Fintype.card V →
+        Uniform H r →
+          DegreeCost.free F V H →
+            ↑(ex r (Fintype.card V) (DegreeCost.free F)) ≤ ↑(#H) + C * ↑(Fintype.card V) ^ (r - 1) →
+              #{x | ↑(deg H {x}) ≤ (1 - ε) * α * ↑(Fintype.card V) ^ (r - 1)} < m
+'Turan.Realized.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeCost.induced_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeCost.delete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeCost.heredity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeCost.drift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeCost.uniform_steps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeCost.accum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeCost.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeCost.bounded' depends on axioms: [propext, Classical.choice, Quot.sound]

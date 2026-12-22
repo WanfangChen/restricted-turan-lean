@@ -1,0 +1,443 @@
+{
+  "A": {
+    "t:pend": {
+      "title": "F₅ 的五个悬挂位置与共同极值族",
+      "tex_line": 163,
+      "entries": [
+        {
+          "name": "Pend.main",
+          "source_line": 3837,
+          "log_line": 28,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "signature": "Pend.main (n : ℕ) (hn : 10 ^ 25 ≤ n) :\n  Turan.ex 3 n S3.F5 = S3.target n ∧\n    ∀ (i : Fin 5),\n      Turan.ex 3 n (S3.pendant i) = Turan.ex 3 n S3.F5 ∧\n        ∀ (W : Type) [inst : Fintype W] [inst_1 : DecidableEq W],\n          Fintype.card W = n → ∀ (G : Turan.Graph W), Pend.Extremal (S3.pendant i) G ↔ Pend.Extremal S3.F5 G"
+        }
+      ]
+    },
+    "t:4": {
+      "title": "四元广义三角形的精确受限极值数",
+      "tex_line": 182,
+      "entries": [
+        {
+          "name": "Frame4.exact_four",
+          "source_line": 15732,
+          "log_line": 220,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "signature": "Frame4.exact_four (n : ℕ) (hn : Frame4.cutoff [] ≤ n) : Turan.ex 4 n S4.Triangle = S4.Q4 (n - 1)"
+        }
+      ]
+    },
+    "t:pendmany": {
+      "title": "三元、四元多悬挂扩张的极值数和全部取等情形",
+      "tex_line": 194,
+      "entries": [
+        {
+          "name": "Many.pendmany",
+          "source_line": 8049,
+          "log_line": 69,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "signature": "Many.pendmany {L : List ℕ} (n d : ℕ) (hv : Many.Valid 5 L) (hm : Many.Minima L d) (hn : Many.largeN L ≤ n) :\n  Turan.ex 3 n (Many.ordinary L) = S3.t3 n ∧\n    (Turan.ex 3 n (Many.restricted L) = if d = 0 then Turan.ex 3 n S3.F5 else Many.target n d) ∧\n      ∀ (W : Type) [inst : Fintype W] [inst_1 : DecidableEq W],\n        Fintype.card W = n →\n          ∀ (G : Turan.Graph W),\n            (Pend.Extremal (Many.ordinary L) G ↔ Many.Complete G) ∧\n              (Pend.Extremal (Many.restricted L) G ↔ if d = 0 then StrongBound.Canonical G else Many.Fixed G d)"
+        },
+        {
+          "name": "Root4.pendmany",
+          "source_line": 14409,
+          "log_line": 187,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "signature": "Root4.pendmany {L : List ℕ} (n d : ℕ) (hv : Quad.Valid 7 L) (hc : Quad.Minima L d) (hn : Root4.threshold L ≤ n) :\n  Turan.ex 4 n (Quad.ordinary L) = S4.t4 n ∧\n    (Turan.ex 4 n (Quad.restricted L) = if d = 0 then Turan.ex 4 n S4.Triangle else Quad.target n d) ∧\n      ∀ (V : Type) [inst : Fintype V] [inst_1 : DecidableEq V] (H : Turan.Graph V),\n        Fintype.card V = n →\n          Turan.Uniform H 4 →\n            (Quad.ordinary L V H ∧ Finset.card H = Turan.ex 4 n (Quad.ordinary L) ↔ Frame4.Complete H) ∧\n              (Quad.restricted L V H ∧ Finset.card H = Turan.ex 4 n (Quad.restricted L) ↔\n                if d = 0 then S4.Triangle V H ∧ Finset.card H = Turan.ex 4 n S4.Triangle else Root4.Fixed H d)"
+        }
+      ]
+    },
+    "t:fan": {
+      "title": "全部 k≥r≥3 的扇形扩张",
+      "tex_line": 244,
+      "entries": [
+        {
+          "name": "ManyParts.fan_exact",
+          "source_line": 34340,
+          "log_line": 691,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "signature": "ManyParts.fan_exact (p t n : ℕ) (ht : 1 ≤ t) (hp : t ≤ p)\n  (hn : (if p = t then ManyParts.fanStart t else ManyParts.fanOffStart p t) ≤ n) :\n  Turan.ex (t + 2) n (ManyParts.restricted (p + 2) 1) =\n    if p = t then ManyParts.turan (t + 2) (t + 2) (n - 1) + ManyParts.diagonalAdd t (n - 1)\n    else ManyParts.Balance.answer p t 1 (n - 1)"
+        }
+      ]
+    },
+    "t:matchingcore": {
+      "title": "两条不交三元边构成的匹配核心",
+      "tex_line": 261,
+      "entries": [
+        {
+          "name": "ManyParts.Match.matchingcore",
+          "source_line": 40111,
+          "log_line": 796,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "signature": "ManyParts.Match.matchingcore (n : ℕ) (hn : ManyParts.Match.matchingStart ≤ n) :\n  Turan.ex 3 n M6.Matching = M6.target (n - 1)"
+        }
+      ]
+    },
+    "t:chain": {
+      "title": "任意 q≥2 的三元和四元奇链",
+      "tex_line": 296,
+      "entries": [
+        {
+          "name": "LongChain.exact_three",
+          "source_line": 5782,
+          "log_line": 39,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "signature": "LongChain.exact_three (q n : ℕ) (hq : 2 ≤ q) (hn : LongChain.cutoff q ≤ n) :\n  Turan.ex 3 n (Chains.Odd 3 q) = S3.t3 (n - 1) - 2 * (n - 1) / 3 + 4"
+        },
+        {
+          "name": "ChainFour.exact_four",
+          "source_line": 17646,
+          "log_line": 243,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "signature": "ChainFour.exact_four (q n : ℕ) (hq : 2 ≤ q) (hn : ChainFour.cutoff q ≤ n) :\n  Turan.ex 4 n (Chains.Odd 4 q) = S4.Q4 (n - 1)"
+        }
+      ]
+    },
+    "t:clique": {
+      "title": "全部 k≥r≥3 的完全图扩张",
+      "tex_line": 319,
+      "entries": [
+        {
+          "name": "ManyParts.clique_exact",
+          "source_line": 35937,
+          "log_line": 726,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "signature": "ManyParts.clique_exact (p t n : ℕ) (ht : 1 ≤ t) (hp : t ≤ p)\n  (hn : (if p = t then ManyParts.cliqueStart t + 10 ^ 100 else ManyParts.cliqueOffStart p t) ≤ n) :\n  Turan.ex (t + 2) n (ManyParts.restricted (p + 2) 0) =\n    if p = t then ManyParts.turan (t + 2) (t + 2) (n - 1) + (t + 1) * ManyParts.diagonalAdd t (n - 1)\n    else ManyParts.Balance.answer p t 0 (n - 1)"
+        }
+      ]
+    }
+  },
+  "B": {
+    "t:fano": {
+      "title": "Fano 平面的精确值及同构唯一性",
+      "tex_line": 129,
+      "entries": [
+        {
+          "name": "W3.Plane.fano",
+          "source_line": 25651,
+          "log_line": 533,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "signature": "W3.Plane.fano (n : ℕ) (hn : 10 ^ 1200 ≤ n) :\n  Turan.ex 3 n W3.Fano = W3.target n ∧ Turan.ex 3 n W3.Fano = W3.balanced n - (n / 2).choose 2"
+        },
+        {
+          "name": "W3.Plane.unique",
+          "source_line": 25880,
+          "log_line": 537,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "signature": "W3.Plane.unique {V : Type} [DecidableEq V] [Fintype V] {H : Turan.Graph V} {n : ℕ} {V' : Type} [DecidableEq V']\n  [Fintype V'] {H' : Turan.Graph V'} (hn : 10 ^ 1200 ≤ n) (hv : Fintype.card V = n) (hv' : Fintype.card V' = n)\n  (hu : Turan.Uniform H 3) (hu' : Turan.Uniform H' 3) (hf : W3.Fano V H) (hf' : W3.Fano V' H')\n  (hl : Finset.card H = Turan.ex 3 n W3.Fano) (hl' : Finset.card H' = Turan.ex 3 n W3.Fano) :\n  ∃ e, ∀ (E : Finset V), E ∈ H ↔ Finset.image (⇑e) E ∈ H'"
+        }
+      ]
+    },
+    "t:b33": {
+      "title": "三元书图的精确值、取等结构及损失",
+      "tex_line": 152,
+      "entries": [
+        {
+          "name": "B3.Upper.b33",
+          "source_line": 28476,
+          "log_line": 596,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "signature": "B3.Upper.b33 (n : ℕ) (hn : 10 ^ 1100 ≤ n) : Turan.ex 3 n B3.Book = B3.target n"
+        },
+        {
+          "name": "B3.Upper.classification",
+          "source_line": 28694,
+          "log_line": 601,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "signature": "B3.Upper.classification {V : Type} [DecidableEq V] [Fintype V] {H : Turan.Graph V} (hn : 10 ^ 1100 ≤ Fintype.card V)\n  (hu : Turan.Uniform H 3) (hf : B3.Book V H) (hh : Finset.card H = Turan.ex 3 (Fintype.card V) B3.Book) :\n  ∃ A B v T w,\n    A ∪ B = Finset.univ.erase v ∧\n      Disjoint A B ∧\n        A.card + B.card + 1 = Fintype.card V ∧\n          3 ≤ A.card ∧\n            3 ≤ B.card ∧\n              T ⊆ A ∧\n                T.card = 3 ∧ w ∈ B ∧ B3.score A.card B.card = B3.target (Fintype.card V) ∧ H = B3.Upper.model A B v T w"
+        },
+        {
+          "name": "B3.Upper.asymptotic",
+          "source_line": 28534,
+          "log_line": 597,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "signature": "B3.Upper.asymptotic (n : ℕ) (hn : 10 ^ 1100 ≤ n) :\n  have Δ := Turan.ex 3 n B3.Upper.safe - Turan.ex 3 n B3.Book;\n  n ^ 2 ≤ 6 * Δ + 25 * n ∧ 6 * Δ ≤ n ^ 2 + 25 * n"
+        }
+      ]
+    },
+    "t:bookfour": {
+      "title": "四页书图的精确值和最优分拆",
+      "tex_line": 181,
+      "entries": [
+        {
+          "name": "B4.Proof.bookfour",
+          "source_line": 33613,
+          "log_line": 725,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "signature": "B4.Proof.bookfour (n : ℕ) (hn : 10 ^ 5100 ≤ n) : Turan.ex 4 n B4.Book = B4.best (n - 1)"
+        },
+        {
+          "name": "B4.optimum",
+          "source_line": 948,
+          "log_line": 4,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "signature": "B4.optimum (N : ℕ) (hN : 40 ≤ N) :\n  ∃ a b,\n    a + b = N ∧\n      8 ≤ a ∧ 8 ≤ b ∧ B4.score a b = B4.best N ∧ ∀ (d : ℕ), d % 2 = N % 2 → B4.deviation N (↑a - ↑b) ≤ B4.deviation N ↑d"
+        }
+      ]
+    },
+    "t:b43": {
+      "title": "三页书图的下界、二次修正量及三次损失",
+      "tex_line": 198,
+      "entries": [
+        {
+          "name": "B43.Upper.b43",
+          "source_line": 22355,
+          "log_line": 467,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "signature": "B43.Upper.b43 (n : ℕ) (hn : B43.Upper.cutoff (B43.Upper.grow (B43.Upper.grow (10 ^ 17))) ≤ n) :\n  have d := Turan.ex 4 n B43.Upper.ordinary - Turan.ex 4 n B43.Book;\n  B43.target (n - 3) ≤ Turan.ex 4 n B43.Book ∧\n    B43.f43 (n - 3) + n ^ 2 ≤ Turan.ex 4 n B43.Book ∧\n      Turan.ex 4 n B43.Book ≤ B43.f43 (n - 3) + B43.Upper.pen (B43.Upper.grow (B43.Upper.grow (10 ^ 17))) * n ^ 2 ∧\n        16 * d ≤ 3 * n ^ 3 + 100 * n ^ 2 ∧\n          3 * n ^ 3 ≤ 16 * d + (16 * B43.Upper.pen (B43.Upper.grow (B43.Upper.grow (10 ^ 17))) + 100) * n ^ 2"
+        }
+      ]
+    },
+    "t:odd": {
+      "title": "任意 ℓ≥2 的精确值、取等结构及渐近损失",
+      "tex_line": 217,
+      "entries": [
+        {
+          "name": "OddSets.Parity.exact_odd",
+          "source_line": 20204,
+          "log_line": 435,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "signature": "OddSets.Parity.exact_odd (l n : ℕ) (hl : 2 ≤ l) (hn : OddSets.Parity.cutoff l ≤ n) :\n  Turan.ex (2 * l) n (PairTriangle.restricted l) = OddSets.best l n"
+        },
+        {
+          "name": "OddSets.Parity.equality",
+          "source_line": 20217,
+          "log_line": 437,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "signature": "OddSets.Parity.equality {V : Type} [DecidableEq V] [Fintype V] {H : Turan.Graph V} {l : ℕ} (hl : 2 ≤ l)\n  (hn : OddSets.Parity.cutoff l ≤ Fintype.card V) :\n  Pendant.Top (2 * l) (PairTriangle.restricted l) H ↔ OddSets.Parity.exampleFamily H l"
+        },
+        {
+          "name": "OddSets.Parity.asymptotic",
+          "source_line": 20423,
+          "log_line": 440,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "signature": "OddSets.Parity.asymptotic (l n s : ℕ) (hl : 2 ≤ l) (hs : 1 ≤ s) (hn : OddSets.Parity.bound l (7 * s) ≤ n) :\n  have d := OddSets.Parity.gap l n;\n  have C := (2 * l).choose l * n ^ l;\n  4 * s * l.factorial * d ≤ (s + 1) * C ∧ s * C ≤ 4 * s * l.factorial * d + C"
+        }
+      ]
+    },
+    "t:weakwitt": {
+      "title": "五元与六元 Witt 设计的两种限制",
+      "tex_line": 249,
+      "entries": [
+        {
+          "name": "FiveTransfer.weakwitt_five",
+          "source_line": 17646,
+          "log_line": 388,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "signature": "FiveTransfer.weakwitt_five (n : ℕ) (hn : 10 ^ 100 ≤ n) :\n  Turan.ex 5 n (WittLift.triangleWeak 5) = Weights.best (Witt.design 11 Witt.W5) n ∧\n    Turan.ex 5 n (WittLift.sigmaWeak 5) = Weights.best (Witt.design 11 Witt.W5) n"
+        },
+        {
+          "name": "SixTransfer.weakwitt_six",
+          "source_line": 15168,
+          "log_line": 348,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "signature": "SixTransfer.weakwitt_six (n : ℕ) (hn : 10 ^ 100 ≤ n) :\n  have F := Weights.best (Witt.design 12 Witt.W6) n;\n  have a := Turan.ex 6 n (WittLift.sigmaWeak 6);\n  have b := Turan.ex 6 n (WittLift.triangleWeak 6);\n  a = b ∧ F + 396 ≤ b + 198 * n ∧ b + 198 * n ≤ F + 5647950"
+        },
+        {
+          "name": "SixTransfer.wittformula",
+          "source_line": 15162,
+          "log_line": 345,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "signature": "SixTransfer.wittformula (n : ℕ) (hn : 10 ^ 100 ≤ n) :\n  Turan.ex 6 n (WittLift.triangleWeak 6) = Turan.ex 6 n (WittLift.sigmaWeak 6) ∧\n    Turan.ex 6 n (WittLift.sigmaWeak 6) = WittCost.target n"
+        }
+      ]
+    },
+    "t:multi2": {
+      "title": "顶点不交副本的三条公式",
+      "tex_line": 1185,
+      "entries": [
+        {
+          "name": "Join.Upper.multi_plane",
+          "source_line": 36252,
+          "log_line": 796,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "signature": "Join.Upper.multi_plane (s n : ℕ) (hs : 0 < s) (hd : 2 ∣ s) (hn : Join.Upper.Start s ≤ n) :\n  have z := n - s + 1;\n  Turan.ex 3 n (Join.restricted s (s / 2 + 2) Join.plane) = Join.J 3 n (s - 1) + W3.balanced z + 3 * ((z + 1) / 2) - 8"
+        },
+        {
+          "name": "Join.Upper.multi_43",
+          "source_line": 37844,
+          "log_line": 831,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "signature": "Join.Upper.multi_43 (s n : ℕ) (hs : 0 < s) (hd : 3 ∣ s) (hn : Join.Upper.cutoff43 s B43.Upper.allowance ≤ n) :\n  have z := n - s + 1;\n  Turan.ex 4 n (Join.restricted s (s / 3 + 2) Join.book43) = Join.J 4 n (s - 1) + B43.f43 z + 13 * z - 69"
+        },
+        {
+          "name": "Join.Upper.multi_44",
+          "source_line": 36651,
+          "log_line": 816,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "signature": "Join.Upper.multi_44 (s n : ℕ) (hs : 0 < s) (hd : 3 ∣ s) (hn : Join.Upper.Start s ≤ n) :\n  Turan.ex 4 n (Join.restricted s (s / 3 + 2) Join.book44) = Join.J 4 n s + Turan.ex 4 (n - s) B4.Book"
+        }
+      ]
+    },
+    "p:wittformula": {
+      "title": "两种六元限制的有限修正公式",
+      "tex_line": 1060,
+      "entries": [
+        {
+          "name": "SixTransfer.wittformula",
+          "source_line": 15162,
+          "log_line": 345,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "signature": "SixTransfer.wittformula (n : ℕ) (hn : 10 ^ 100 ≤ n) :\n  Turan.ex 6 n (WittLift.triangleWeak 6) = Turan.ex 6 n (WittLift.sigmaWeak 6) ∧\n    Turan.ex 6 n (WittLift.sigmaWeak 6) = WittCost.target n"
+        }
+      ]
+    },
+    "p:pend": {
+      "title": "五类禁图的逐次悬挂扩张",
+      "tex_line": 1146,
+      "entries": [
+        {
+          "name": "Pendant.pend_fano",
+          "source_line": 6608,
+          "log_line": 108,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "signature": "Pendant.pend_fano (n : ℕ) (D : Pendant.Shape) (h : Pendant.Extension Pendant.fano 3 D)\n  (hn : 100 * (Pendant.order D + 1) + 100 ≤ n) :\n  Pendant.Preserved 3 n (Pendant.Free D) (Pendant.Free Pendant.fano) ∧\n    Pendant.Preserved 3 n (Pendant.weak D) (Pendant.weak Pendant.fano)"
+        },
+        {
+          "name": "Pendant.pend_book",
+          "source_line": 7396,
+          "log_line": 124,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "signature": "Pendant.pend_book (n : ℕ) (D : Pendant.Shape) (h : Pendant.Extension Pendant.book 3 D)\n  (hn : 10 ^ 12 * (Pendant.order D + 2) ≤ n) :\n  Pendant.Preserved 3 n (Pendant.Free D) (Pendant.Free Pendant.book) ∧\n    Pendant.Preserved 3 n (Pendant.weak D) (Pendant.weak Pendant.book)"
+        },
+        {
+          "name": "Pendant.pend",
+          "source_line": 4842,
+          "log_line": 77,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "signature": "Pendant.pend (n l : ℕ) (hl : 2 ≤ l) (F : Pendant.Shape) (h : Pendant.Extension (Pendant.triangle l) (2 * l) F)\n  (hn : Pendant.cutoff l F ≤ n) :\n  Pendant.Preserved (2 * l) n (Pendant.Free F) (Pendant.Free (Pendant.triangle l)) ∧\n    Pendant.Preserved (2 * l) n (Pendant.weak F) (PairTriangle.restricted l)"
+        },
+        {
+          "name": "Paint.pend_generalized",
+          "source_line": 9227,
+          "log_line": 163,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "signature": "Paint.pend_generalized (n p : ℕ) (hp : p = 3 ∨ p = 4) (F : Pendant.Shape)\n  (h : Pendant.Extension (Generalized.pattern p) (p + 2) F) (hn : 10 ^ 120 * (Pendant.order F + 2) ≤ n) :\n  Pendant.Preserved (p + 2) n (Pendant.Free F) (Pendant.Free (Generalized.pattern p)) ∧\n    Pendant.Preserved (p + 2) n (Pendant.weak F) (Pendant.weak (Generalized.pattern p))"
+        }
+      ]
+    }
+  }
+}

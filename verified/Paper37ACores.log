@@ -1,0 +1,289 @@
+GeneralExtension.core_anchor_fee {V W : Type} [Fintype V] [DecidableEq V] [Fintype W] [DecidableEq W]
+  {H : Turan.Graph V} {J : Turan.Graph W} {E : Finset V} {x y : V} {a b : W} {k t a₁ b₁ : ℕ} {c : V → Fin k}
+  (hu : Turan.Uniform H (t + 2)) (hP : GeneralExtension.CorePair J k t a b) (hf : ¬GeneralExtension.copy J H)
+  (ht : 1 ≤ t) (hk : t + 2 ≤ k) (he : E ∈ H) (hx : x ∈ E) (hy : y ∈ E) (hn : x ≠ y) (hxy : c x = c y)
+  (hb : ∀ (i : Fin k), b₁ ≤ ManyParts.width c i) (hs : ManyParts.shortfall H c (t + 2) ≤ a₁ * Fintype.card V ^ (t + 1))
+  (hl : Fintype.card V ≤ 2 * k * b₁) :
+  ManyParts.rate k t * b₁ ^ (t + 1) ≤
+    Faces.deg (ManyParts.tr Finset.univ c (t + 2) \ H) {x} + Faces.deg (ManyParts.tr Finset.univ c (t + 2) \ H) {y} +
+      ManyParts.pairFee k t a₁ * Fintype.card V ^ t
+GeneralExtension.scarce_core_link {V W : Type} [Fintype V] [DecidableEq V] [Fintype W] [DecidableEq W]
+  {H : Turan.Graph V} {J : Turan.Graph W} {S : Finset V} {x : V} {a : W} {k r : ℕ} (hu : Turan.Uniform H r)
+  (hJ : Turan.Uniform J r) (hr : 3 ≤ r) (hc : Fintype.card W = k + 1) (hs : S.card = k) (hx : x ∉ S)
+  (hOld : Finset.powersetCard r S ⊆ H) (hRich : ManyParts.PairwiseRich H k r S)
+  (hX : ∀ z ∈ S, ManyParts.rich H k r {x, z}) (hJ1 : Faces.deg J {a} ≤ 1)
+  (hL : ∃ T ∈ Finset.powersetCard (r - 1) S, insert x T ∈ H) : GeneralExtension.copy J H
+GeneralExtension.sparse_class {V W : Type} [Fintype V] [DecidableEq V] [Fintype W] [DecidableEq W] {H : Turan.Graph V}
+  {J : Turan.Graph W} {U : Finset V} {x : V} {a : W} {k m t : ℕ} {c : V → Fin k} (hu : Turan.Uniform H (t + 2))
+  (hJ : Turan.Uniform J (t + 2)) (hW : Fintype.card W = k + 1) (hf : ¬GeneralExtension.copy J H) (ht : 1 ≤ t)
+  (hk : t + 2 ≤ k) (hA : Faces.deg J {a} ≤ 1) (hU : GeneralExtension.cleanWithin H U c)
+  (he :
+    ManyParts.shortfall H c (t + 2) * Fintype.card V ^ (k - (t + 2)) * k.choose (t + 1) +
+        ((Finset.univ \ U).card + ManyParts.reserve k (t + 2)) * Fintype.card V ^ t * m ^ (k - (t + 1)) <
+      Faces.deg H {x} * m ^ (k - (t + 1))) :
+  ∃ i, (ManyParts.part (U ∩ ManyParts.friends H k (t + 2) x) c i).card < m
+GeneralExtension.exp_local {V W : Type} [Fintype V] [DecidableEq V] [Fintype W] [DecidableEq W] {H : Turan.Graph V}
+  {J : Turan.Graph W} {a b p : W} {k t z : ℕ} {c : V → Fin k} (hu : Turan.Uniform H (t + 2))
+  (hP : GeneralExtension.CorePair J k t a b) (hA : Faces.deg J {p} ≤ 1) (ht : 1 ≤ t) (hk : t + 2 ≤ k)
+  (hf : ¬GeneralExtension.copy J H) (hStrong : ¬Turan.Strong k H) (hN : 8 * k * z ≤ Fintype.card V) (hz : 0 < z)
+  (hr : t + 2 ≤ z) (hc : ∀ (i j : Fin k), ManyParts.width c i ≤ ManyParts.width c j + 1)
+  (hDist :
+    PartiteEdit.dist H (ManyParts.tr Finset.univ c (t + 2)) + ManyParts.reserve k (t + 2) * Fintype.card V ^ (t + 1) ≤
+      z * Fintype.card V ^ (t + 1))
+  (hClean : GeneralExtension.cleanWithin H (GeneralExtension.typical H c t) c)
+  (hBad : 2 * ((Finset.univ \ GeneralExtension.typical H c t).card + ManyParts.reserve k (t + 2)) ≤ z)
+  (hReps :
+    4 * ManyParts.shortfall H c (t + 2) * Fintype.card V ^ (k - (t + 2)) * k.choose (t + 1) ≤
+      z * Fintype.card V ^ t * z ^ (k - (t + 1)))
+  (hEx :
+    ∀ (m : ℕ), Fintype.card V - 2 ≤ m → Turan.ex (t + 2) m (GeneralExtension.forbid J) ≤ ManyParts.turan k (t + 2) m) :
+  Finset.card H + ManyParts.lead k t (Fintype.card V) ≤
+    ManyParts.turan k (t + 2) (Fintype.card V) + GeneralExtension.expBudget k t * z * Fintype.card V ^ t
+GeneralExtension.exp_loss_lower {W : Type} [Fintype W] [DecidableEq W] {J : Turan.Graph W} {a b p : W} {k t : ℕ}
+  (hP : GeneralExtension.CorePair J k t a b) (hA : Faces.deg J {p} ≤ 1) (ht : 1 ≤ t) (hk : t + 2 ≤ k)
+  (hOrd : GeneralExtension.TuranEventually J k t) (hSt : PartiteEdit.Stable (GeneralExtension.forbid J) k t) (M : ℕ) :
+  0 < M →
+    ∃ N,
+      ∀ n ≥ N,
+        M * (Turan.ex (t + 2) n (GeneralExtension.restrictedCopy J) + ManyParts.lead k t n) ≤
+          M * ManyParts.turan k (t + 2) n + n ^ (t + 1)
+GeneralExtension.exp_loss_upper {W : Type} [Fintype W] [DecidableEq W] {J : Turan.Graph W} {k t n : ℕ}
+  (hW : Fintype.card W = k + 1) (ht : 1 ≤ t) (hk : t + 2 ≤ k) (hn : 2 * k + 1 ≤ n) :
+  ManyParts.turan k (t + 2) n ≤
+    Turan.ex (t + 2) n (GeneralExtension.restrictedCopy J) + ManyParts.lead k t n +
+      (ManyParts.smallError k t + (t + 1)) * n ^ t
+GeneralExtension.leading_loss {W : Type} [Fintype W] [DecidableEq W] {J : Turan.Graph W} {a b p : W} {k t : ℕ}
+  (hP : GeneralExtension.CorePair J k t a b) (hA : Faces.deg J {p} ≤ 1) (ht : 1 ≤ t) (hk : t + 2 ≤ k)
+  (hOrd : GeneralExtension.TuranEventually J k t) (hSt : PartiteEdit.Stable (GeneralExtension.forbid J) k t) (M : ℕ) :
+  0 < M →
+    ∃ N,
+      ∀ n ≥ N,
+        have d :=
+          Turan.ex (t + 2) n (GeneralExtension.forbid J) - Turan.ex (t + 2) n (GeneralExtension.restrictedCopy J);
+        M * d ≤ M * ManyParts.lead k t n + n ^ (t + 1) ∧ M * ManyParts.lead k t n ≤ M * d + n ^ (t + 1)
+GeneralExtension.leading_loss_scaled {W : Type} [Fintype W] [DecidableEq W] {J : Turan.Graph W} {a b p : W} {k t : ℕ}
+  (hP : GeneralExtension.CorePair J k t a b) (hA : Faces.deg J {p} ≤ 1) (ht : 1 ≤ t) (hk : t + 2 ≤ k)
+  (hOrd : GeneralExtension.TuranEventually J k t) (hSt : PartiteEdit.Stable (GeneralExtension.forbid J) k t) (M : ℕ) :
+  0 < M →
+    ∃ N,
+      ∀ n ≥ N,
+        have d :=
+          Turan.ex (t + 2) n (GeneralExtension.forbid J) - Turan.ex (t + 2) n (GeneralExtension.restrictedCopy J);
+        M * (k ^ (t + 1) * d) ≤ M * ManyParts.rate k t * n ^ (t + 1) + n ^ (t + 1) ∧
+          M * ManyParts.rate k t * n ^ (t + 1) ≤ M * (k ^ (t + 1) * d) + n ^ (t + 1)
+GeneralExtension.linear_candidate_lower {W : Type} [Fintype W] [DecidableEq W] {J : Turan.Graph W} {p t n : ℕ}
+  (w : Fin (p + 2) → ℕ) (l r : Fin (p + 2)) (hJ : GeneralExtension.linearCore J) (hW : Fintype.card W = p + 3)
+  (ht : 1 ≤ t) (hp : t < p) (hne : l ≠ r) (hw : ∀ (i : Fin (p + 2)), 2 ≤ w i) (hn : ∑ i, w i + 1 = n)
+  {Reps₁ Reps₂ : Finset (Fin (p + 2))} (hR₁ : Reps₁ ⊆ ManyParts.Balance.sides l r) (h₁ : Reps₁.card = 1)
+  (hR₂ : Reps₂ ⊆ ManyParts.Balance.sides l r) (h₂ : Reps₂.card = t) :
+  ManyParts.Balance.main w (ManyParts.Balance.sides l r) t +
+      ManyParts.Balance.reward 1 t (w r) (w l) (ManyParts.Balance.sides l r) w Reps₁ Reps₂ ∅ ≤
+    Turan.ex (t + 2) n (GeneralExtension.restrictedCopy J)
+GeneralExtension.linear_formula_lower {W : Type} [Fintype W] [DecidableEq W] {J : Turan.Graph W} {p t n : ℕ}
+  (hJ : GeneralExtension.linearCore J) (hW : Fintype.card W = p + 3) (ht : 1 ≤ t) (hp : t < p)
+  (hn : 2 * (p + 2) + 1 ≤ n) :
+  ManyParts.Balance.answer p t 1 (n - 1) ≤ Turan.ex (t + 2) n (GeneralExtension.restrictedCopy J)
+GeneralExtension.common_linear {V I W : Type} [Fintype V] [DecidableEq V] [Fintype I] [DecidableEq I] [Fintype W]
+  [DecidableEq W] {J : Turan.Graph W} {t : ℕ} (q : ManyParts.Grid V I t) {S : Finset V}
+  (hJ : GeneralExtension.linearCore J) (hk : Fintype.card W = Fintype.card I + 1) (hs : S ∈ q.P 1) :
+  Finset.card q.base + Finset.card (q.P (t + 1)) + (q.A.card + q.B.card) * (q.hitsSet S).card ≤
+    Turan.ex (t + 2) (Fintype.card V) (GeneralExtension.restrictedCopy J)
+GeneralExtension.meet_fixed_linear {V I W : Type} [Fintype V] [DecidableEq V] [Fintype I] [DecidableEq I] [Fintype W]
+  [DecidableEq W] {J : Turan.Graph W} {t : ℕ} (q : ManyParts.Grid V I t) {S : Finset V}
+  (hJ : GeneralExtension.linearCore J) (hk : Fintype.card W = Fintype.card I + 1) (hs : S ∈ q.P t) :
+  Finset.card q.base + Finset.card (q.P (t + 1)) + (q.A.card * (q.hitsSet S).card + q.B.card) ≤
+    Turan.ex (t + 2) (Fintype.card V) (GeneralExtension.restrictedCopy J)
+GeneralExtension.diagonal_lower_all {t n : ℕ} {W : Type} [Fintype W] [DecidableEq W] (J : Turan.Graph W)
+  (hW : Fintype.card W = t + 3) (ht : 1 ≤ t) (hn : 2 * (t + 2) + 1 ≤ n) :
+  ManyParts.turan (t + 2) (t + 2) (n - 1) ≤ Turan.ex (t + 2) n (GeneralExtension.restrictedCopy J)
+GeneralExtension.linear_problem_eq {r p n : ℕ} {J : Turan.Graph (Fin (p + 3))} (hr : 3 ≤ r)
+  (hJ : GeneralExtension.linearCore J) :
+  Turan.ex r n (GeneralExtension.restrictedCopy J) = Turan.ex r n (ManyParts.Core.problem J)
+GeneralExtension.exact_linear_small {p t n : ℕ} {J : Turan.Graph (Fin (p + 3))} (hu : Turan.Uniform J (t + 2))
+  (hJ : GeneralExtension.linearCore J) (hNonempty : Finset.Nonempty J) (hSize : p < 2 * t) (ht : 1 ≤ t) (hp : t ≤ p)
+  (hn : (if p = t then ManyParts.fanStart t else ManyParts.fanOffStart p t) ≤ n) :
+  Turan.ex (t + 2) n (GeneralExtension.restrictedCopy J) =
+    if p = t then ManyParts.turan (t + 2) (t + 2) (n - 1) + ManyParts.diagonalAdd t (n - 1)
+    else ManyParts.Balance.answer p t 1 (n - 1)
+'GeneralExtension.splitFinset_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralExtension.maps_finset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralExtension.fibers_same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralExtension.assignment_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralExtension.avoid_two_families' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralExtension.two_link_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralExtension.other_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralExtension.pin_a' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralExtension.pin_b' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralExtension.pin_rest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralExtension.pin_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralExtension.pin_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralExtension.links_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralExtension.links_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralExtension.panel_core_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralExtension.missing_in_risk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralExtension.core_representative_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralExtension.core_sum_charges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralExtension.core_anchor_fee' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralExtension.small_inter' depends on axioms: [propext, Quot.sound]
+'GeneralExtension.full_linear_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralExtension.linear_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralExtension.build_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralExtension.wing_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralExtension.common_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralExtension.meet_fixed_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralExtension.pin_one_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralExtension.scarce_core_link' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralExtension.reps_extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralExtension.complete_link_reps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralExtension.increment_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralExtension.copy_induced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralExtension.link_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralExtension.link_full_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralExtension.sparse_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralExtension.template_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralExtension.degree_compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralExtension.extra_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralExtension.charged_degrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralExtension.balanced_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralExtension.width_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralExtension.move_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralExtension.shortfall_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralExtension.vertex_degree_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralExtension.typical_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralExtension.rate_le_coeff' depends on axioms: [propext, Quot.sound]
+'GeneralExtension.typical_clean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralExtension.recolor_sparse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralExtension.scale_representatives' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralExtension.div_lag' depends on axioms: [propext, Quot.sound]
+'GeneralExtension.padded_widths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralExtension.debit_pair_fee' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralExtension.exp_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralExtension.Cycle.next_ne' depends on axioms: [propext]
+'GeneralExtension.Cycle.next_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralExtension.Cycle.no_triangle' depends on axioms: [propext]
+'GeneralExtension.Cycle.two_colors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralExtension.Cycle.rest_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralExtension.Cycle.tag_pack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralExtension.Cycle.tags_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralExtension.Cycle.pack_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralExtension.Cycle.graph_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralExtension.Cycle.uniform_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralExtension.Cycle.pair_tags' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralExtension.Cycle.free_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralExtension.Cycle.noncolor_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralExtension.diagonal_lower_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralExtension.loss_upper_on' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralExtension.exp_loss_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralExtension.restricted_below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralExtension.exp_loss_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralExtension.leading_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralExtension.leading_loss_scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralExtension.linear_candidate_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralExtension.linear_formula_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralExtension.occurs_of_copy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralExtension.copy_of_occurs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralExtension.linear_problem_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralExtension.singleton_in_small_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralExtension.exact_linear_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+GeneralExtension.exact_linear_eventually {W : Type} [Fintype W] [DecidableEq W] {J : Turan.Graph W} {a b : W} {p t : ℕ}
+  (hJ : Turan.Uniform J (t + 2)) (hLin : GeneralExtension.linearCore J) (hNE : Finset.Nonempty J)
+  (hW : Fintype.card W = p + 3) (ht : 1 ≤ t) (hp : t < p) (hab : a ≠ b) (hSep : ∀ E ∈ J, ¬{a, b} ⊆ E)
+  (hA : Faces.deg J {a} ≤ 1) (hB : Faces.deg J {b} ≤ 1) (hOrd : GeneralExtension.TuranEventually J (p + 2) t)
+  (hSt : PartiteEdit.Stable (GeneralExtension.forbid J) (p + 2) t) :
+  ∃ N, ∀ n ≥ N, Turan.ex (t + 2) n (GeneralExtension.restrictedCopy J) = ManyParts.Balance.answer p t 1 (n - 1)
+'ManyParts.Grid.LinearRows.swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ManyParts.Grid.LinearRows.large_fee' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ManyParts.Grid.LinearRows.large_ray' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ManyParts.Grid.LinearRows.small_rays' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ManyParts.Grid.LinearRows.saved_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ManyParts.Grid.LinearRows.saved_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ManyParts.Grid.LinearRows.saved_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ManyParts.Grid.LinearRows.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ManyParts.Grid.bound_with_one_identification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralExtension.panel_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralExtension.choose_panel_for' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralExtension.copy_from_panel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralExtension.combine_on' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralExtension.pin_core_panel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralExtension.third_uncovered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralExtension.reps_over_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralExtension.panel_color_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralExtension.choose_panel_over' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralExtension.panel_weighted_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralExtension.rate_eq_sub' depends on axioms: [propext, Quot.sound]
+'GeneralExtension.panel_charge_all_rich' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralExtension.core_strong_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralExtension.core_strong_fee' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralExtension.strongFee_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralExtension.turan_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralExtension.near_top_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralExtension.width_upper_debit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralExtension.width_lower_debit' depends on axioms: [propext, Quot.sound]
+'GeneralExtension.combine_prescribed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralExtension.triple_pair_options' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralExtension.three_bijection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralExtension.panel_seed_ground' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralExtension.bridge_finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralExtension.three_core_shared' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralExtension.bridge_copy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralExtension.width_in_colors' depends on axioms: [propext, Quot.sound]
+'GeneralExtension.trace_part_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralExtension.trace_missing_debit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralExtension.trace_missing_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralExtension.light_part_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralExtension.prepare_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralExtension.PreparedLinear.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralExtension.PreparedLinear.degree_ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralExtension.PreparedLinear.deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralExtension.PreparedLinear.conflict_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralExtension.PreparedLinear.outside_conflict_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralExtension.PreparedLinear.conflict_not_both_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralExtension.PreparedLinear.common_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralExtension.prepared_panel_over' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralExtension.prepared_panel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralExtension.trace_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralExtension.trace_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralExtension.color_link_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralExtension.degrees_by_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralExtension.split_trace_sets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralExtension.full_trace_pair_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralExtension.TraceEligible.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralExtension.PreparedLinear.trace_eligible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralExtension.PreparedLinear.ordinary_eligible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralExtension.seed_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralExtension.seed_pair_inter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralExtension.bridge_with_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ManyParts.Grid.LinearSplit.swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ManyParts.Grid.linear_left_ray' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ManyParts.Grid.LinearSplit.link_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ManyParts.Grid.LinearSplit.exact_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ManyParts.Grid.side_trace_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ManyParts.Grid.row_of_front' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralExtension.PreparedLinear.hub_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralExtension.PreparedLinear.pair_trace_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralExtension.linear_layout' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralExtension.width_remove' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralExtension.board_wide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralExtension.prepared_board_room' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralExtension.board_P_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralExtension.board_P_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralExtension.prepared_row_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralExtension.copy_on_mixed_seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralExtension.grid_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralExtension.grid_triple_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralExtension.grid_eligible_xy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralExtension.LinearHub.splittable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralExtension.linear_all_hits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralExtension.hub_row_rules' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralExtension.side_trace_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralExtension.family_base_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralExtension.LinearPair.clean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralExtension.pair_link_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralExtension.pair_x_side' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralExtension.pair_y_side' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralExtension.pair_shared_P' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralExtension.pair_row_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralExtension.pair_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralExtension.prepared_exact_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralExtension.enough_for_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralExtension.exact_linear_eventually' depends on axioms: [propext, Classical.choice, Quot.sound]
